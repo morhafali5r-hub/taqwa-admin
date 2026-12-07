@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تـقــــوى — لوحة تحكم الإدارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @font-face {
+      font-family: 'Thmanyah-Black';
+      src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/thmanyah-family/thmanyahserifdisplay-Black.otf');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Thmanyah-Bold';
+      src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/thmanyah-family/thmanyahserifdisplay-Bold.otf');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gali';
+      src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/gali/Gali.ttf');
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #FAF7F0;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EFE4;
+      --border: #E5DCCB;
+      --olive: #1F4536;
+      --olive-light: #2E5E4B;
+      --olive-soft: #EBF2EE;
+      --brown: #3C2A1A;
+      --brown-soft: #755C45;
+      --gold: #B88A2E;
+      --gold-soft: #FBF4E4;
+      --danger: #A63A3A;
+      --danger-soft: #FBEAEA;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--brown);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-brand { font-family: 'Thmanyah-Black', 'Tajawal', serif; }
+    .font-num { font-family: 'Thmanyah-Bold', 'Tajawal', sans-serif; }
+    .font-gali { font-family: 'Gali', 'Tajawal', serif; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 4px 20px -8px rgba(60, 42, 26, 0.08);
+    }
+
+    .btn-primary {
+      background: var(--olive);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--olive-light); transform: translateY(-1px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-gold:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: var(--surface-warm);
+      color: var(--brown);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: #EBE3D2; }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #F0CACA;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .input-field {
+      width: 100%;
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--brown);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-field:focus {
+      border-color: var(--olive);
+      box-shadow: 0 0 0 3px rgba(31, 69, 54, 0.12);
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      color: var(--brown-soft);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: right;
+    }
+    .nav-btn:hover { background: var(--surface-warm); color: var(--brown); }
+    .nav-btn.active {
+      background: var(--olive);
+      color: #fff;
+      box-shadow: 0 6px 16px -6px rgba(31, 69, 54, 0.45);
+    }
+
+    .fade-in { animation: fadeIn 0.28s ease-out both; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge-olive { background: var(--olive-soft); color: var(--olive); }
+    .badge-gold { background: var(--gold-soft); color: #8A6418; }
+    .badge-muted { background: var(--surface-warm); color: var(--brown-soft); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 15, 0.48);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ======================== LOGIN SCREEN ======================== -->
+  <section id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-8 fade-in relative overflow-hidden">
+      <div class="absolute top-0 right-0 left-0 h-1.5" style="background: linear-gradient(90deg, var(--olive), var(--gold), var(--olive));"></div>
+      <div class="text-center mb-7">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-white shadow-lg" style="background: linear-gradient(135deg, var(--olive), var(--olive-light));">
+          <i data-lucide="shield-check" class="w-8 h-8"></i>
+        </div>
+        <h1 class="font-brand text-4xl mb-1" style="color: var(--olive);">تـقــــوى</h1>
+        <p class="text-sm font-medium" style="color: var(--brown-soft);">لوحة إدارة الأعضاء والأوراد والأحداث (Cloudflare KV)</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold mb-1.5">كلمة سر الإدارة</label>
+          <input id="adminPassInput" type="password" class="input-field" placeholder="الافتراضية: taqua2026" required />
+        </div>
+        <div id="loginError" class="hidden text-sm font-bold p-3 rounded-xl" style="background: var(--danger-soft); color: var(--danger);"></div>
+        <button type="submit" id="loginSubmitBtn" class="btn-primary w-full py-3 text-base">
+          <i data-lucide="log-in" class="w-5 h-5"></i>
+          <span>دخول إلى لوحة التحكم</span>
+        </button>
+      </form>
+
+      <div class="mt-5 pt-5 border-t text-center" style="border-color: var(--border);">
+        <button id="demoModeBtn" type="button" class="btn-ghost w-full text-sm">
+          <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--gold);"></i>
+          <span>معاينة تجريبية (بدون اتصال بالخادم)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== MAIN ADMIN APP ======================== -->
+  <div id="adminApp" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="lg:w-72 bg-white border-b lg:border-b-0 lg:border-l flex flex-col shrink-0" style="border-color: var(--border);">
+      <div class="p-5 flex items-center justify-between lg:block border-b" style="border-color: var(--border);">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0" style="background: var(--olive);">
+            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="font-brand text-2xl leading-none" style="color: var(--olive);">تـقــــوى</div>
+            <div class="text-xs font-semibold mt-1" style="color: var(--gold);">إدارة المنصة و KV</div>
+          </div>
+        </div>
+        <span id="connectionBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full lg:mt-3 badge-olive">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          متصل بـ KV
+        </span>
+      </div>
+
+      <nav class="p-3 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <button class="nav-btn active whitespace-nowrap" data-tab="overview">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0"></i>
+          <span>لوحة الإحصائيات</span>
+        </button>
+        <button class="nav-btn whitespace-nowrap" data-tab="users">
+          <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+          <span>الأعضاء والحسابات</span>
+          <span id="navUsersCount" class="mr-auto text-xs px-2 py-0.5 rounded-full bg-white/20 font-num">0</span>
+        </button>
+        <button class="nav-btn whitespace-nowrap" data-tab="awrad">
+          <i data-lucide="sun" class="w-5 h-5 shrink-0"></i>
+          <span>الأوراد اليومية</span>
+        </button>
+        <button class="nav-btn whitespace-nowrap" data-tab="events">
+          <i data-lucide="calendar-heart" class="w-5 h-5 shrink-0"></i>
+          <span>الأحداث والتحديات</span>
+        </button>
+        <button class="nav-btn whitespace-nowrap" data-tab="settings">
+          <i data-lucide="megaphone" class="w-5 h-5 shrink-0"></i>
+          <span>الإشعارات والإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="hidden lg:block mt-auto p-4 border-t space-y-2" style="border-color: var(--border);">
+        <button id="refreshAllBtn" class="btn-ghost w-full text-sm">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <span>تحديث البيانات</span>
+        </button>
+        <button id="logoutBtn" class="btn-danger w-full justify-center text-sm">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-4 md:p-7 max-w-7xl w-full mx-auto">
+
+      <!-- Mobile Top Actions -->
+      <div class="flex lg:hidden items-center justify-between mb-4 gap-2">
+        <button id="refreshAllBtnMobile" class="btn-ghost text-xs py-2">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <span>تحديث</span>
+        </button>
+        <button id="logoutBtnMobile" class="btn-danger text-xs py-2">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>خروج</span>
+        </button>
+      </div>
+
+      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+      <section id="tab-overview" class="tab-panel fade-in space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold" style="color: var(--olive);">نظرة عامة على المنصة</h2>
+            <p class="text-sm" style="color: var(--brown-soft);">متابعة لحظية لتقدم الأعضاء، الختمات، الأوراد، والأحداث الإيمانية.</p>
+          </div>
+          <button id="quickNewUserBtn" class="btn-primary text-sm">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>إنشاء حساب عضو</span>
+          </button>
+        </div>
+
+        <div id="kpiGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-lg flex items-center gap-2">
+                <i data-lucide="award" class="w-5 h-5" style="color: var(--gold);"></i>
+                <span>أكثر الأعضاء إنجازاً</span>
+              </h3>
+              <span class="text-xs px-2.5 py-1 rounded-full badge-gold font-bold">حسب النقاط والختمة</span>
+            </div>
+            <div id="leaderboardList" class="space-y-3"></div>
+          </div>
+
+          <div class="card p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-lg flex items-center gap-2">
+                <i data-lucide="activity" class="w-5 h-5" style="color: var(--olive);"></i>
+                <span>أحدث الأعضاء المسجلين</span>
+              </h3>
+              <button id="goToUsersBtn" class="text-xs font-bold underline" style="color: var(--olive);">عرض الكل</button>
+            </div>
+            <div id="recentUsersList" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: USERS ==================== -->
+      <section id="tab-users" class="tab-panel hidden fade-in space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold" style="color: var(--olive);">إدارة الأعضاء والحسابات</h2>
+            <p class="text-sm" style="color: var(--brown-soft);">عرض الاسم، رقم الموبايل، كلمة السر، الرمز السري، وتقدم الختمة والأوراد لكل عضو.</p>
+          </div>
+          <button id="openCreateUserBtn" class="btn-primary text-sm">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>إنشاء حساب جديد</span>
+          </button>
+        </div>
+
+        <div class="card p-4 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[220px]">
+            <i data-lucide="search" class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2" style="color: var(--brown-soft);"></i>
+            <input id="userSearchInput" type="text" class="input-field pr-10" placeholder="ابحث بالاسم، رقم الموبايل، أو الرمز السري (TQ-...)..." />
+          </div>
+          <select id="userSortSelect" class="input-field w-auto min-w-[180px]">
+            <option value="newest">الأحدث تسجيلاً</option>
+            <option value="active">الأحدث نشاطاً</option>
+            <option value="khatmah">الأعلى في الختمة</option>
+            <option value="points">الأعلى في النقاط</option>
+          </select>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="text-xs font-extrabold border-b" style="background: var(--surface-warm); border-color: var(--border); color: var(--brown-soft);">
+                  <th class="p-4">العضو</th>
+                  <th class="p-4">رقم الموبايل</th>
+                  <th class="p-4">كلمة السر</th>
+                  <th class="p-4">الرمز السري</th>
+                  <th class="p-4">تقدم الختمة</th>
+                  <th class="p-4">التسبيح والسلسلة</th>
+                  <th class="p-4">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody" class="divide-y text-sm" style="border-color: var(--border);"></tbody>
+            </table>
+          </div>
+          <div id="usersEmptyState" class="hidden p-10 text-center" style="color: var(--brown-soft);">
+            لا يوجد أعضاء مطابقون للبحث حالياً.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: AWRAD ==================== -->
+      <section id="tab-awrad" class="tab-panel hidden fade-in space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold" style="color: var(--olive);">إدارة الأوراد اليومية</h2>
+            <p class="text-sm" style="color: var(--brown-soft);">الأوراد التي تظهر للأعضاء في لوحتهم اليومية وتُحسب ضمن إنجازهم.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="addWirdBtn" class="btn-primary text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>إضافة ورد جديد</span>
+            </button>
+            <button id="saveAwradBtn" class="btn-gold text-sm">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>حفظ في KV</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="awradList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 4: EVENTS ==================== -->
+      <section id="tab-events" class="tab-panel hidden fade-in space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold" style="color: var(--olive);">الأحداث والمناسبات والتحديات الإيمانية</h2>
+            <p class="text-sm" style="color: var(--brown-soft);">تحديات الختمة الجماعية، ورد الجمعة، والمناسبات الهجرية المرتبطة بحسابات الأعضاء.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="addEventBtn" class="btn-primary text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>إضافة حدث / تحدي</span>
+            </button>
+            <button id="saveEventsBtn" class="btn-gold text-sm">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>حفظ في KV</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="eventsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 5: SETTINGS & BROADCAST ==================== -->
+      <section id="tab-settings" class="tab-panel hidden fade-in space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold" style="color: var(--olive);">الإشعارات الجماعية وإعدادات المنصة</h2>
+          <p class="text-sm" style="color: var(--brown-soft);">إرسال تذكير إيماني لجميع الأعضاء وتعديل الشريط الترحيبي وحكمة اليوم.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Broadcast Form -->
+          <div class="card p-6 space-y-4">
+            <h3 class="font-bold text-lg flex items-center gap-2" style="color: var(--olive);">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span>إرسال إشعار جماعي لكل الأعضاء</span>
+            </h3>
+            <div>
+              <label class="block text-sm font-bold mb-1">عنوان الإشعار</label>
+              <input id="broadcastTitle" type="text" class="input-field" placeholder="مثال: تذكير بسورة الكهف يوم الجمعة" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-1">نص الرسالة</label>
+              <textarea id="broadcastMessage" rows="3" class="input-field" placeholder="اكتب رسالتك التشجيعية للأعضاء..."></textarea>
+            </div>
+            <button id="sendBroadcastBtn" class="btn-primary w-full">
+              <i data-lucide="megaphone" class="w-4 h-4"></i>
+              <span>نشر الإشعار الآن</span>
+            </button>
+
+            <div class="pt-4 border-t" style="border-color: var(--border);">
+              <div class="text-xs font-bold mb-2" style="color: var(--brown-soft);">آخر الإشعارات المرسلة</div>
+              <div id="broadcastHistory" class="space-y-2 max-h-56 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Settings Form -->
+          <div class="card p-6 space-y-4">
+            <h3 class="font-bold text-lg flex items-center gap-2" style="color: var(--olive);">
+              <i data-lucide="sliders" class="w-5 h-5"></i>
+              <span>إعدادات موقع تـقــــوى</span>
+            </h3>
+            <div>
+              <label class="block text-sm font-bold mb-1">حكمة أو حديث اليوم (في أعلى اللوحة)</label>
+              <textarea id="setDailyWisdom" rows="2" class="input-field"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-1">شريط الإعلان العلوي</label>
+              <textarea id="setAnnouncement" rows="2" class="input-field"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-bold mb-1">الورد اليومي الافتراضي (صفحات)</label>
+                <input id="setDefaultPages" type="number" min="1" max="60" class="input-field" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1">رقم واتساب الدعم (لاستعادة الحساب)</label>
+                <input id="setSupportWhatsapp" type="text" dir="ltr" class="input-field text-left" placeholder="+963..." />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-1">رابط الموقع الرئيسي (لتوليد روابط الدخول المباشر)</label>
+              <input id="setSiteBaseUrl" type="url" dir="ltr" class="input-field text-left" placeholder="https://taqua.example.com/" />
+            </div>
+            <div class="pt-4 border-t space-y-3" style="border-color: var(--border);">
+              <h4 class="font-extrabold text-sm flex items-center gap-2" style="color: var(--olive);">
+                <i data-lucide="trophy" class="w-4 h-4" style="color: var(--gold);"></i>
+                <span>تخصيص النقاط لكل عبادة ونشاط</span>
+              </h4>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                <div><label class="block font-bold mb-1">صفحة القرآن</label><input id="ptsQuranPage" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="10" /></div>
+                <div><label class="block font-bold mb-1">صلاة الجماعة</label><input id="ptsPrayerJamaah" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="27" /></div>
+                <div><label class="block font-bold mb-1">صلاة منفرداً</label><input id="ptsPrayerAlone" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="10" /></div>
+                <div><label class="block font-bold mb-1">صلاة قضاء</label><input id="ptsPrayerQada" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="5" /></div>
+                <div><label class="block font-bold mb-1">إتمام الورد اليومي</label><input id="ptsWirdComplete" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="20" /></div>
+                <div><label class="block font-bold mb-1">مجموعة أذكار كاملة</label><input id="ptsAdhkarSet" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="15" /></div>
+                <div><label class="block font-bold mb-1">كل 10 تسبيحات</label><input id="ptsTasbihPer10" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="2" /></div>
+                <div><label class="block font-bold mb-1">يوم التزام (Streak)</label><input id="ptsStreakDay" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="15" /></div>
+                <div><label class="block font-bold mb-1">الانضمام لتحدي</label><input id="ptsEventJoin" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="15" /></div>
+                <div><label class="block font-bold mb-1">خطوة إنجاز بتحدي</label><input id="ptsEventStep" type="number" min="0" class="input-field py-1.5 text-xs font-num" value="5" /></div>
+              </div>
+            </div>
+            <button id="saveSettingsBtn" class="btn-gold w-full">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>حفظ الإعدادات والنقاط في KV</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================== MODALS ======================== -->
+
+  <!-- Create / Edit User Modal -->
+  <div id="userFormModal" class="modal-backdrop hidden">
+    <div class="card w-full max-w-md p-6 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="userModalTitle" class="text-lg font-extrabold" style="color: var(--olive);">إنشاء حساب عضو جديد</h3>
+        <button data-close-modal="userFormModal" class="btn-ghost p-2"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="userForm" class="space-y-3.5">
+        <input type="hidden" id="editUserId" />
+        <div>
+          <label class="block text-sm font-bold mb-1">الاسم الكامل</label>
+          <input id="ufFullName" type="text" class="input-field" required />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">رقم الموبايل</label>
+          <input id="ufPhone" type="tel" dir="ltr" class="input-field text-left" placeholder="09xxxxxxxx" required />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">كلمة السر</label>
+          <input id="ufPassword" type="text" class="input-field" required />
+        </div>
+        <div id="ufExtraEdit" class="hidden space-y-3">
+          <div>
+            <label class="block text-sm font-bold mb-1">الهدف اليومي للختمة (صفحات)</label>
+            <input id="ufDailyGoal" type="number" min="1" max="60" class="input-field" value="4" />
+          </div>
+          <label class="flex items-center gap-2 text-sm font-semibold cursor-pointer">
+            <input id="ufRegenCode" type="checkbox" class="w-4 h-4 accent-emerald-800" />
+            <span>توليد رمز سري جديد (TQ-XXXX)</span>
+          </label>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="btn-primary flex-1">حفظ الحساب</button>
+          <button type="button" data-close-modal="userFormModal" class="btn-ghost">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Progress Detail Modal -->
+  <div id="userDetailModal" class="modal-backdrop hidden">
+    <div class="card w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto fade-in">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b" style="border-color: var(--border);">
+        <div>
+          <h3 id="udName" class="text-xl font-extrabold" style="color: var(--olive);"></h3>
+          <p id="udMeta" class="text-xs font-semibold mt-0.5" style="color: var(--brown-soft);"></p>
+        </div>
+        <button data-close-modal="userDetailModal" class="btn-ghost p-2"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="udBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Notify User Modal -->
+  <div id="notifyModal" class="modal-backdrop hidden">
+    <div class="card w-full max-w-md p-6 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="notifyModalTitle" class="text-lg font-extrabold" style="color: var(--olive);">إرسال إشعار شخصي</h3>
+        <button data-close-modal="notifyModal" class="btn-ghost p-2"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="notifyForm" class="space-y-3.5">
+        <input type="hidden" id="notifyUserId" />
+        <div>
+          <label class="block text-sm font-bold mb-1">العنوان</label>
+          <input id="nfTitle" type="text" class="input-field" value="رسالة تشجيع من تـقــــوى" required />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">نص الإشعار</label>
+          <textarea id="nfMessage" rows="3" class="input-field" placeholder="أحسنت في مواظبتك على الورد اليومي..." required></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="btn-primary flex-1">إرسال الإشعار</button>
+          <button type="button" data-close-modal="notifyModal" class="btn-ghost">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="card w-full max-w-sm p-6 fade-in text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center" style="background: var(--danger-soft); color: var(--danger);">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-lg font-extrabold">تأكيد الحذف</h3>
+      <p id="confirmMessage" class="text-sm" style="color: var(--brown-soft);"></p>
+      <div class="flex gap-2">
+        <button id="confirmYesBtn" class="btn-danger flex-1 justify-center py-2.5">نعم، احذف</button>
+        <button data-close-modal="confirmModal" class="btn-ghost flex-1">تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STATE = {
+      workerUrl: "https://taqua.morhaf-ali-5r.workers.dev",
+      adminKey: "",
+      demoMode: false,
+      users: [],
+      awrad: [],
+      events: [],
+      settings: {},
+      broadcasts: [],
+      revealedPasswords: new Set(),
+      pendingConfirm: null,
+    };
+
+    const DEMO_SEED = {
+      users: [
+        {
+          id: "usr_demo_1",
+          fullName: "مرهف علي",
+          phone: "0944123456",
+          password: "taqua123",
+          secretCode: "TQ-7K9P",
+          createdAt: new Date(Date.now() - 86400000 * 12).toISOString(),
+          lastActive: new Date().toISOString(),
+          progress: {
+            khatmahPagesRead: Array.from({ length: 124 }, (_, i) => i + 1),
+            lastMushafPage: 125,
+            dailyGoal: 10,
+            streakDays: 12,
+            totalTasbih: 2450,
+            points: 1865,
+            wirdCompletedToday: { wird_quran: true, wird_morning: true, wird_istighfar: true },
+            bookmarks: [{ page: 125, surah: "الأنعام", note: "ورد اليوم" }],
+            joinedEvents: { evt_khatmah_month: { progress: 124 }, evt_kahf_friday: { progress: 1 } },
+          },
+          notifications: [],
+        },
+        {
+          id: "usr_demo_2",
+          fullName: "أحمد المنصور",
+          phone: "0933987654",
+          password: "ahmad2026",
+          secretCode: "TQ-4M2X",
+          createdAt: new Date(Date.now() - 86400000 * 5).toISOString(),
+          lastActive: new Date(Date.now() - 3600000 * 3).toISOString(),
+          progress: {
+            khatmahPagesRead: Array.from({ length: 42 }, (_, i) => i + 1),
+            lastMushafPage: 43,
+            dailyGoal: 6,
+            streakDays: 5,
+            totalTasbih: 680,
+            points: 638,
+            wirdCompletedToday: { wird_morning: true },
+            bookmarks: [{ page: 43, surah: "البقرة", note: "آخر قراءة" }],
+            joinedEvents: { evt_adhkar_30: { progress: 5 } },
+          },
+          notifications: [],
+        },
+      ],
+      awrad: [
+        { id: "wird_quran", title: "ورد القرآن اليومي", category: "قرآن", target: 4, unit: "صفحات", description: "قراءة وردك اليومي من المصحف الشريف بتدبر.", virtue: "اقرأوا القرآن فإنه يأتي يوم القيامة شفيعاً لأصحابه", active: true },
+        { id: "wird_morning", title: "أذكار الصباح", category: "أذكار", target: 1, unit: "مرة", description: "تحصين اليوم والبدء بذكر الله بعد الفجر.", virtue: "حرزٌ وطمأنينة للقلب طوال النهار", active: true },
+        { id: "wird_evening", title: "أذكار المساء", category: "أذكار", target: 1, unit: "مرة", description: "ختام النهار بذكر الله بعد العصر.", virtue: "أمانٌ وسكينة حتى الصباح", active: true },
+        { id: "wird_istighfar", title: "الاستغفار اليومي", category: "تسبيح", target: 100, unit: "مرة", description: "أستغفر الله العظيم وأتوب إليه.", virtue: "من لزم الاستغفار جعل الله له من كل هم فرجاً", active: true },
+      ],
+      events: [
+        { id: "evt_khatmah_month", title: "ختمة الشهر المباركة", type: "تحدي جماعي", badge: "حافظ الورد", description: "ختم القرآن الكريم خلال 30 يوماً بمعدل جزء يومياً.", targetLabel: "604 صفحة", targetCount: 604, unit: "صفحة", dateText: "مستمر طوال الشهر", active: true },
+        { id: "evt_kahf_friday", title: "نور الجمعة — سورة الكهف", type: "مناسبة أسبوعية", badge: "نور ما بين الجمعتين", description: "قراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ.", targetLabel: "سورة الكهف", targetCount: 1, unit: "ختمة", dateText: "كل يوم جمعة", active: true },
+        { id: "evt_adhkar_30", title: "تحدي الثبات على الأذكار (30 يوماً)", type: "تحدي إيماني", badge: "الذاكرون الله كثيراً", description: "المواظبة على أذكار الصباح والمساء لمدة 30 يوماً.", targetLabel: "30 يوماً", targetCount: 30, unit: "يوم", dateText: "تحدي مفتوح", active: true },
+      ],
+      settings: {
+        siteName: "تـقــــوى",
+        dailyWisdom: "«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ» — متفق عليه",
+        announcement: "مرحباً بك في منصة تـقــــوى — أنشئ حسابك لحفظ ختمتك وأورادك اليومية.",
+        defaultDailyPages: 4,
+        supportWhatsapp: "+963944000000",
+        siteBaseUrl: "",
+      },
+      broadcasts: [
+        { id: "brd_1", title: "تذكير بورد اليوم", message: "لا تنسَ وردك اليومي من القرآن وأذكار المساء، بارك الله في وقتك.", createdAt: new Date().toISOString() },
+      ],
+    };
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+    function safeStorageRemove(key) {
+      try { localStorage.removeItem(key); } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg, type = "success") {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      const bg = type === "error" ? "var(--danger)" : type === "gold" ? "var(--gold)" : "var(--olive)";
+      el.className = "px-4 py-3 rounded-xl text-white text-sm font-bold shadow-lg fade-in flex items-center gap-2";
+      el.style.background = bg;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function copyText(text, successMsg = "تم النسخ بنجاح") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(successMsg); } catch { showToast("تعذر النسخ التلقائي", "error"); }
+      ta.remove();
+    }
+
+    async function apiFetch(endpoint, options = {}) {
+      const base = STATE.workerUrl.replace(/\/+$/, "");
+      const headers = {
+        "Content-Type": "application/json",
+        "X-Admin-Key": STATE.adminKey,
+        ...(options.headers || {}),
+      };
+      const res = await fetch(base + endpoint, { ...options, headers });
+      const data = await res.json().catch(() => ({ ok: false, error: "استجابة غير صالحة من الخادم" }));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `خطأ في الخادم (${res.status})`);
+      }
+      return data;
+    }
+
+    function updateBodyFreeze() {
+      const anyOpen = document.querySelectorAll(".modal-backdrop:not(.hidden)").length > 0;
+      document.body.style.overflow = anyOpen ? "hidden" : "";
+      document.documentElement.style.overflow = anyOpen ? "hidden" : "";
+    }
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      updateBodyFreeze();
+      lucide.createIcons();
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      updateBodyFreeze();
+    }
+
+    function askConfirm(message, onYes) {
+      STATE.pendingConfirm = onYes;
+      document.getElementById("confirmMessage").textContent = message;
+      openModal("confirmModal");
+    }
+
+    async function loadAllData() {
+      if (STATE.demoMode) {
+        if (!STATE.users.length) {
+          STATE.users = structuredClone(DEMO_SEED.users);
+          STATE.awrad = structuredClone(DEMO_SEED.awrad);
+          STATE.events = structuredClone(DEMO_SEED.events);
+          STATE.settings = structuredClone(DEMO_SEED.settings);
+          STATE.broadcasts = structuredClone(DEMO_SEED.broadcasts);
+        }
+        renderAll();
+        return;
+      }
+
+      try {
+        const data = await apiFetch("/api/admin/overview");
+        STATE.users = data.users || [];
+        STATE.awrad = data.awrad || [];
+        STATE.events = data.events || [];
+        STATE.settings = data.settings || {};
+        STATE.broadcasts = data.broadcasts || [];
+        renderAll();
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" });
+      } catch { return iso.slice(0, 10); }
+    }
+
+    function renderAll() {
+      document.getElementById("navUsersCount").textContent = STATE.users.length;
+      renderOverview();
+      renderUsersTable();
+      renderAwrad();
+      renderEvents();
+      renderSettings();
+      lucide.createIcons();
+    }
+
+    function renderOverview() {
+      const todayPrefix = new Date().toISOString().slice(0, 10);
+      const activeToday = STATE.users.filter((u) => (u.lastActive || "").startsWith(todayPrefix)).length;
+      const totalPages = STATE.users.reduce((s, u) => s + (u.progress?.khatmahPagesRead?.length || 0), 0);
+      const totalTasbih = STATE.users.reduce((s, u) => s + Number(u.progress?.totalTasbih || 0), 0);
+      const activeAwrad = STATE.awrad.filter((a) => a.active !== false).length;
+      const activeEvents = STATE.events.filter((e) => e.active !== false).length;
+
+      const kpis = [
+        { label: "إجمالي الأعضاء", val: STATE.users.length, icon: "users", color: "var(--olive)" },
+        { label: "النشطين اليوم", val: activeToday, icon: "flame", color: "var(--gold)" },
+        { label: "صفحات مقروءة", val: totalPages.toLocaleString("en-US"), icon: "book-open", color: "var(--olive)" },
+        { label: "مجموع التسبيح", val: totalTasbih.toLocaleString("en-US"), icon: "sparkles", color: "var(--gold)" },
+        { label: "الأوراد النشطة", val: activeAwrad, icon: "sun", color: "var(--olive-light)" },
+        { label: "الأحداث الفعّالة", val: activeEvents, icon: "calendar-heart", color: "var(--brown)" },
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = kpis.map((k) => `
+        <div class="card p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold" style="color: var(--brown-soft);">${k.label}</span>
+            <i data-lucide="${k.icon}" class="w-4 h-4" style="color: ${k.color};"></i>
+          </div>
+          <div class="font-num text-2xl font-extrabold" style="color: ${k.color};">${k.val}</div>
+        </div>
+      `).join("");
+
+      const sortedTop = [...STATE.users].sort((a, b) => (b.progress?.points || 0) - (a.progress?.points || 0)).slice(0, 5);
+      document.getElementById("leaderboardList").innerHTML = sortedTop.length
+        ? sortedTop.map((u, i) => {
+            const pages = u.progress?.khatmahPagesRead?.length || 0;
+            const pct = Number(Math.min(100, (pages / 604) * 100).toFixed(2));
+            return `
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background: var(--surface-warm);">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center font-num text-sm text-white" style="background: ${i === 0 ? 'var(--gold)' : 'var(--olive)'};">${i + 1}</div>
+                  <div>
+                    <div class="font-bold text-sm">${escapeHtml(u.fullName)}</div>
+                    <div class="text-xs" style="color: var(--brown-soft);">${pages} صفحة (${pct}%) • سلسلة ${u.progress?.streakDays || 0} يوم</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-num badge-gold">${u.progress?.points || 0} نقطة</span>
+              </div>
+            `;
+          }).join("")
+        : `<p class="text-sm text-center py-6" style="color: var(--brown-soft);">لا يوجد أعضاء بعد.</p>`;
+
+      const recent = STATE.users.slice(0, 5);
+      document.getElementById("recentUsersList").innerHTML = recent.length
+        ? recent.map((u) => `
+            <div class="flex items-center justify-between p-3 rounded-xl border" style="border-color: var(--border);">
+              <div>
+                <div class="font-bold text-sm">${escapeHtml(u.fullName)}</div>
+                <div class="text-xs" dir="ltr" style="color: var(--brown-soft);">${escapeHtml(u.phone)} • ${escapeHtml(u.secretCode || "")}</div>
+              </div>
+              <button class="btn-ghost text-xs py-1.5 px-3" data-action="detail" data-id="${escapeHtml(u.id)}">التفاصيل</button>
+            </div>
+          `).join("")
+        : `<p class="text-sm text-center py-6" style="color: var(--brown-soft);">لا يوجد أعضاء بعد.</p>`;
+    }
+
+    function renderUsersTable() {
+      const q = (document.getElementById("userSearchInput").value || "").trim().toLowerCase();
+      const sort = document.getElementById("userSortSelect").value;
+
+      let list = STATE.users.filter((u) => {
+        if (!q) return true;
+        return (
+          (u.fullName || "").toLowerCase().includes(q) ||
+          (u.phone || "").toLowerCase().includes(q) ||
+          (u.secretCode || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (sort === "active") list.sort((a, b) => (b.lastActive || "").localeCompare(a.lastActive || ""));
+      else if (sort === "khatmah") list.sort((a, b) => (b.progress?.khatmahPagesRead?.length || 0) - (a.progress?.khatmahPagesRead?.length || 0));
+      else if (sort === "points") list.sort((a, b) => (b.progress?.points || 0) - (a.progress?.points || 0));
+
+      const tbody = document.getElementById("usersTableBody");
+      const empty = document.getElementById("usersEmptyState");
+
+      if (!list.length) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      tbody.innerHTML = list.map((u) => {
+        const pages = u.progress?.khatmahPagesRead?.length || 0;
+        const pct = Number(Math.min(100, (pages / 604) * 100).toFixed(2));
+        const revealed = STATE.revealedPasswords.has(u.id);
+        const cleanWa = String(u.phone || "").replace(/[^\d]/g, "");
+
+        return `
+          <tr class="hover:bg-[#FAF7F0] transition-colors">
+            <td class="p-4">
+              <div class="font-bold">${escapeHtml(u.fullName)}</div>
+              <div class="text-xs" style="color: var(--brown-soft);">انضم: ${formatDate(u.createdAt)}</div>
+            </td>
+            <td class="p-4 whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <span dir="ltr" class="font-semibold">${escapeHtml(u.phone)}</span>
+                <a href="https://wa.me/${cleanWa}" target="_blank" rel="noopener" class="p-1.5 rounded-lg badge-olive" title="مراسلة واتساب">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </td>
+            <td class="p-4 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <code class="px-2 py-1 rounded-lg text-xs font-bold" style="background: var(--surface-warm);">${revealed ? escapeHtml(u.password) : "••••••"}</code>
+                <button class="p-1.5 rounded-lg hover:bg-black/5" data-action="toggle-pass" data-id="${escapeHtml(u.id)}" title="إظهار / إخفاء">
+                  <i data-lucide="${revealed ? "eye-off" : "eye"}" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="p-1.5 rounded-lg hover:bg-black/5" data-action="copy-pass" data-id="${escapeHtml(u.id)}" title="نسخ كلمة السر">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+            <td class="p-4 whitespace-nowrap">
+              <button data-action="copy-code" data-id="${escapeHtml(u.id)}" class="px-2.5 py-1 rounded-lg text-xs font-num badge-gold hover:opacity-80" title="نسخ الرمز السري">
+                ${escapeHtml(u.secretCode || "—")}
+              </button>
+            </td>
+            <td class="p-4 min-w-[150px]">
+              <div class="flex items-center justify-between text-xs font-bold mb-1">
+                <span>${pages} / 604</span>
+                <span style="color: var(--olive);">${pct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--surface-warm);">
+                <div class="h-full rounded-full" style="width: ${pct}%; background: var(--olive);"></div>
+              </div>
+            </td>
+            <td class="p-4 whitespace-nowrap text-xs">
+              <div class="font-bold">${Number(u.progress?.totalTasbih || 0).toLocaleString("en-US")} تسبيحة</div>
+              <div style="color: var(--gold);">سلسلة: ${u.progress?.streakDays || 0} يوم</div>
+            </td>
+            <td class="p-4 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <button class="btn-ghost text-xs py-1.5 px-2.5" data-action="detail" data-id="${escapeHtml(u.id)}" title="عرض التقدم">
+                  <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="btn-ghost text-xs py-1.5 px-2.5" data-action="edit" data-id="${escapeHtml(u.id)}" title="تعديل الحساب">
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="btn-ghost text-xs py-1.5 px-2.5" data-action="notify" data-id="${escapeHtml(u.id)}" title="إرسال إشعار">
+                  <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="btn-ghost text-xs py-1.5 px-2.5" data-action="magic-link" data-id="${escapeHtml(u.id)}" title="نسخ رابط الدخول المباشر">
+                  <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="btn-danger text-xs py-1.5 px-2" data-action="delete" data-id="${escapeHtml(u.id)}" title="حذف">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function openUserDetail(userId) {
+      const u = STATE.users.find((x) => x.id === userId);
+      if (!u) return;
+      const p = u.progress || {};
+      const pages = p.khatmahPagesRead?.length || 0;
+      const pct = Number(Math.min(100, (pages / 604) * 100).toFixed(2));
+      const wirdDoneCount = Object.values(p.wirdCompletedToday || {}).filter(Boolean).length;
+      const joinedEvents = Object.keys(p.joinedEvents || {});
+
+      document.getElementById("udName").textContent = u.fullName;
+      document.getElementById("udMeta").textContent = `الموبايل: ${u.phone} • الرمز السري: ${u.secretCode} • آخر نشاط: ${formatDate(u.lastActive)}`;
+
+      document.getElementById("udBody").innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl text-center" style="background: var(--olive-soft);">
+            <div class="text-xs font-bold" style="color: var(--olive);">الختمة</div>
+            <div class="font-num text-xl mt-1" style="color: var(--olive);">${pct}%</div>
+            <div class="text-[11px]">${pages} من 604 صفحة</div>
+          </div>
+          <div class="p-3 rounded-xl text-center" style="background: var(--gold-soft);">
+            <div class="text-xs font-bold" style="color: #8A6418;">سلسلة الالتزام</div>
+            <div class="font-num text-xl mt-1" style="color: #8A6418;">${p.streakDays || 0} يوم</div>
+            <div class="text-[11px]">الورد اليومي: ${p.dailyGoal || 4} ص</div>
+          </div>
+          <div class="p-3 rounded-xl text-center" style="background: var(--surface-warm);">
+            <div class="text-xs font-bold">التسبيح</div>
+            <div class="font-num text-xl mt-1">${Number(p.totalTasbih || 0).toLocaleString("en-US")}</div>
+            <div class="text-[11px]">إجمالي التسبيحات</div>
+          </div>
+          <div class="p-3 rounded-xl text-center" style="background: var(--surface-warm);">
+            <div class="text-xs font-bold">أوراد اليوم</div>
+            <div class="font-num text-xl mt-1">${wirdDoneCount}</div>
+            <div class="text-[11px]">ورد مكتمل اليوم</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border space-y-2" style="border-color: var(--border);">
+          <div class="font-bold text-sm">بيانات استعادة الحساب (للدعم السريع)</div>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <span class="px-3 py-1.5 rounded-lg" style="background: var(--surface-warm);">كلمة السر: <strong>${escapeHtml(u.password)}</strong></span>
+            <span class="px-3 py-1.5 rounded-lg" style="background: var(--gold-soft);">الرمز السري: <strong>${escapeHtml(u.secretCode)}</strong></span>
+            <span class="px-3 py-1.5 rounded-lg" style="background: var(--olive-soft);">آخر صفحة بالمصحف: <strong>صفحة ${p.lastMushafPage || 1}</strong></span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border" style="border-color: var(--border);">
+          <div class="font-bold text-sm mb-2">الأحداث والتحديات المشارك بها (${joinedEvents.length})</div>
+          ${joinedEvents.length
+            ? `<div class="flex flex-wrap gap-2">${joinedEvents.map((eid) => {
+                const ev = STATE.events.find((e) => e.id === eid);
+                const prog = p.joinedEvents[eid]?.progress || 0;
+                return `<span class="px-3 py-1 rounded-full text-xs font-bold badge-olive">${escapeHtml(ev ? ev.title : eid)} (${prog})</span>`;
+              }).join("")}</div>`
+            : `<p class="text-xs" style="color: var(--brown-soft);">لم ينضم لأي حدث بعد.</p>`
+          }
+        </div>
+
+        <div class="p-4 rounded-xl border" style="border-color: var(--border);">
+          <div class="font-bold text-sm mb-2">المحفوظات القرآنية (${(p.bookmarks || []).length})</div>
+          ${(p.bookmarks || []).length
+            ? `<div class="space-y-1.5">${p.bookmarks.map((b) => `<div class="text-xs p-2 rounded-lg" style="background: var(--surface-warm);">صفحة ${b.page} — ${escapeHtml(b.surah || "")} ${b.note ? `(${escapeHtml(b.note)})` : ""}</div>`).join("")}</div>`
+            : `<p class="text-xs" style="color: var(--brown-soft);">لا توجد علامات محفوظة.</p>`
+          }
+        </div>
+      `;
+      openModal("userDetailModal");
+    }
+
+    function renderAwrad() {
+      const container = document.getElementById("awradList");
+      if (!STATE.awrad.length) {
+        container.innerHTML = `<div class="card p-8 text-center col-span-full" style="color: var(--brown-soft);">لا توجد أوراد بعد. اضغط "إضافة ورد جديد".</div>`;
+        return;
+      }
+
+      container.innerHTML = STATE.awrad.map((w, idx) => `
+        <div class="card p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-olive">ورد #${idx + 1}</span>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 accent-emerald-800" data-wird-field="active" data-idx="${idx}" ${w.active !== false ? "checked" : ""} />
+                <span>مفعّل</span>
+              </label>
+              <button class="btn-danger text-xs py-1 px-2" data-remove-wird="${idx}">حذف</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم الورد</label>
+              <input class="input-field text-sm" data-wird-field="title" data-idx="${idx}" value="${escapeHtml(w.title)}" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">التصنيف</label>
+              <select class="input-field text-sm" data-wird-field="category" data-idx="${idx}">
+                ${["قرآن", "أذكار", "تسبيح", "قيام", "دعاء"].map((c) => `<option value="${c}" ${w.category === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">الهدف اليومي</label>
+              <input type="number" min="1" class="input-field text-sm" data-wird-field="target" data-idx="${idx}" value="${Number(w.target || 1)}" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">الوحدة</label>
+              <input class="input-field text-sm" data-wird-field="unit" data-idx="${idx}" value="${escapeHtml(w.unit || "مرة")}" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الوصف</label>
+            <input class="input-field text-sm" data-wird-field="description" data-idx="${idx}" value="${escapeHtml(w.description || "")}" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الفضل / الحديث</label>
+            <input class="input-field text-sm font-gali" data-wird-field="virtue" data-idx="${idx}" value="${escapeHtml(w.virtue || "")}" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderEvents() {
+      const container = document.getElementById("eventsList");
+      if (!STATE.events.length) {
+        container.innerHTML = `<div class="card p-8 text-center col-span-full" style="color: var(--brown-soft);">لا توجد أحداث أو تحديات بعد.</div>`;
+        return;
+      }
+
+      container.innerHTML = STATE.events.map((ev, idx) => {
+        const participants = STATE.users.filter((u) => u.progress?.joinedEvents && u.progress.joinedEvents[ev.id]).length;
+        return `
+          <div class="card p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-gold">${escapeHtml(ev.type || "تحدي")}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-olive">${participants} مشارك</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 accent-emerald-800" data-ev-field="active" data-idx="${idx}" ${ev.active !== false ? "checked" : ""} />
+                  <span>مفعّل</span>
+                </label>
+                <button class="btn-danger text-xs py-1 px-2" data-remove-ev="${idx}">حذف</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">عنوان الحدث / التحدي</label>
+              <input class="input-field text-sm" data-ev-field="title" data-idx="${idx}" value="${escapeHtml(ev.title)}" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">النوع</label>
+                <input class="input-field text-sm" data-ev-field="type" data-idx="${idx}" value="${escapeHtml(ev.type || "تحدي إيماني")}" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">اسم الوسام</label>
+                <input class="input-field text-sm" data-ev-field="badge" data-idx="${idx}" value="${escapeHtml(ev.badge || "")}" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-xs font-bold mb-1">الهدف (رقم)</label>
+                <input type="number" min="1" class="input-field text-sm" data-ev-field="targetCount" data-idx="${idx}" value="${Number(ev.targetCount || 1)}" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">الوحدة</label>
+                <input class="input-field text-sm" data-ev-field="unit" data-idx="${idx}" value="${escapeHtml(ev.unit || "يوم")}" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">التوقيت</label>
+                <input class="input-field text-sm" data-ev-field="dateText" data-idx="${idx}" value="${escapeHtml(ev.dateText || "")}" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">الوصف</label>
+              <textarea rows="2" class="input-field text-sm" data-ev-field="description" data-idx="${idx}">${escapeHtml(ev.description || "")}</textarea>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSettings() {
+      const s = STATE.settings || {};
+      document.getElementById("setDailyWisdom").value = s.dailyWisdom || "";
+      document.getElementById("setAnnouncement").value = s.announcement || "";
+      document.getElementById("setDefaultPages").value = s.defaultDailyPages || 4;
+      document.getElementById("setSupportWhatsapp").value = s.supportWhatsapp || "";
+      document.getElementById("setSiteBaseUrl").value = s.siteBaseUrl || safeStorageGet("taqua_site_base_url") || "";
+      const pc = s.pointsConfig || {};
+      document.getElementById("ptsQuranPage").value = pc.quranPage ?? 10;
+      document.getElementById("ptsPrayerJamaah").value = pc.prayerJamaah ?? 27;
+      document.getElementById("ptsPrayerAlone").value = pc.prayerAlone ?? 10;
+      document.getElementById("ptsPrayerQada").value = pc.prayerQada ?? 5;
+      document.getElementById("ptsWirdComplete").value = pc.wirdComplete ?? 20;
+      document.getElementById("ptsAdhkarSet").value = pc.adhkarSet ?? 15;
+      document.getElementById("ptsTasbihPer10").value = pc.tasbihPer10 ?? 2;
+      document.getElementById("ptsStreakDay").value = pc.streakDay ?? 15;
+      document.getElementById("ptsEventJoin").value = pc.eventJoin ?? 15;
+      document.getElementById("ptsEventStep").value = pc.eventStep ?? 5;
+
+      const hist = document.getElementById("broadcastHistory");
+      hist.innerHTML = STATE.broadcasts.length
+        ? STATE.broadcasts.map((b) => `
+            <div class="p-3 rounded-xl border text-xs" style="border-color: var(--border); background: var(--surface-warm);">
+              <div class="flex justify-between font-bold mb-1">
+                <span>${escapeHtml(b.title)}</span>
+                <span style="color: var(--brown-soft);">${formatDate(b.createdAt)}</span>
+              </div>
+              <p style="color: var(--brown-soft);">${escapeHtml(b.message)}</p>
+            </div>
+          `).join("")
+        : `<p class="text-xs" style="color: var(--brown-soft);">لم يتم إرسال إشعارات جماعية بعد.</p>`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      lucide.createIcons();
+    }
+
+    function enterAdminApp() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("adminApp").classList.remove("hidden");
+      const badge = document.getElementById("connectionBadge");
+      if (STATE.demoMode) {
+        badge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full lg:mt-3 badge-gold";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-600"></span> وضع المعاينة التجريبية`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full lg:mt-3 badge-olive";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600"></span> متصل بـ Cloudflare KV`;
+      }
+      loadAllData();
+    }
+
+    // ======================== EVENT LISTENERS ========================
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("loginError");
+      errBox.classList.add("hidden");
+      STATE.workerUrl = "https://taqua.morhaf-ali-5r.workers.dev";
+      STATE.adminKey = document.getElementById("adminPassInput").value.trim();
+      STATE.demoMode = false;
+
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      btn.style.opacity = "0.7";
+      try {
+        await apiFetch("/api/admin/verify", {
+          method: "POST",
+          body: JSON.stringify({ password: STATE.adminKey }),
+        });
+        safeStorageSet("taqua_admin_url", STATE.workerUrl);
+        safeStorageSet("taqua_admin_key", STATE.adminKey);
+        enterAdminApp();
+        showToast("تم تسجيل الدخول بنجاح");
+      } catch (err) {
+        errBox.textContent = err.message + " (تأكد من رفع كود taqua_worker.js وربط TAQUA_KV، أو استخدم وضع المعاينة التجريبية)";
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.style.opacity = "1";
+      }
+    });
+
+    document.getElementById("demoModeBtn").addEventListener("click", () => {
+      STATE.demoMode = true;
+      enterAdminApp();
+      showToast("تم الدخول بوضع المعاينة التجريبية", "gold");
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("goToUsersBtn").addEventListener("click", () => switchTab("users"));
+
+    function handleLogout() {
+      safeStorageRemove("taqua_admin_key");
+      STATE.adminKey = "";
+      STATE.demoMode = false;
+      document.getElementById("adminApp").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+    document.getElementById("logoutBtn").addEventListener("click", handleLogout);
+    document.getElementById("logoutBtnMobile").addEventListener("click", handleLogout);
+
+    document.getElementById("refreshAllBtn").addEventListener("click", () => { loadAllData(); showToast("تم تحديث البيانات"); });
+    document.getElementById("refreshAllBtnMobile").addEventListener("click", () => { loadAllData(); showToast("تم تحديث البيانات"); });
+
+    document.getElementById("userSearchInput").addEventListener("input", renderUsersTable);
+    document.getElementById("userSortSelect").addEventListener("change", renderUsersTable);
+
+    function openCreateUserModal() {
+      document.getElementById("userModalTitle").textContent = "إنشاء حساب عضو جديد";
+      document.getElementById("editUserId").value = "";
+      document.getElementById("ufFullName").value = "";
+      document.getElementById("ufPhone").value = "";
+      document.getElementById("ufPassword").value = "";
+      document.getElementById("ufExtraEdit").classList.add("hidden");
+      openModal("userFormModal");
+    }
+    document.getElementById("openCreateUserBtn").addEventListener("click", openCreateUserModal);
+    document.getElementById("quickNewUserBtn").addEventListener("click", openCreateUserModal);
+
+    document.getElementById("userForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editUserId").value;
+      const payload = {
+        fullName: document.getElementById("ufFullName").value.trim(),
+        phone: document.getElementById("ufPhone").value.trim(),
+        password: document.getElementById("ufPassword").value.trim(),
+        dailyGoal: Number(document.getElementById("ufDailyGoal").value || 4),
+        regenerateCode: document.getElementById("ufRegenCode").checked,
+      };
+
+      try {
+        if (STATE.demoMode) {
+          if (id) {
+            const u = STATE.users.find((x) => x.id === id);
+            if (u) {
+              u.fullName = payload.fullName;
+              u.phone = payload.phone;
+              u.password = payload.password;
+              u.progress.dailyGoal = payload.dailyGoal;
+              if (payload.regenerateCode) u.secretCode = "TQ-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+            }
+          } else {
+            STATE.users.unshift({
+              id: "usr_" + Date.now(),
+              fullName: payload.fullName,
+              phone: payload.phone,
+              password: payload.password,
+              secretCode: "TQ-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+              createdAt: new Date().toISOString(),
+              lastActive: new Date().toISOString(),
+              progress: { khatmahPagesRead: [], lastMushafPage: 1, dailyGoal: 4, streakDays: 0, totalTasbih: 0, points: 0, wirdCompletedToday: {}, bookmarks: [], joinedEvents: {} },
+              notifications: [],
+            });
+          }
+        } else {
+          if (id) {
+            await apiFetch(`/api/admin/users/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) });
+          } else {
+            await apiFetch("/api/admin/users", { method: "POST", body: JSON.stringify(payload) });
+          }
+          await loadAllData();
+        }
+        closeModal("userFormModal");
+        renderAll();
+        showToast(id ? "تم تحديث بيانات الحساب" : "تم إنشاء الحساب بنجاح");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    // Delegated User Actions
+    document.body.addEventListener("click", (e) => {
+      const closeBtn = e.target.closest("[data-close-modal]");
+      if (closeBtn) {
+        closeModal(closeBtn.dataset.closeModal);
+        return;
+      }
+
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      const action = actionBtn.dataset.action;
+      const id = actionBtn.dataset.id;
+      const u = STATE.users.find((x) => x.id === id);
+      if (!u) return;
+
+      if (action === "toggle-pass") {
+        if (STATE.revealedPasswords.has(id)) STATE.revealedPasswords.delete(id);
+        else STATE.revealedPasswords.add(id);
+        renderUsersTable();
+      } else if (action === "copy-pass") {
+        copyText(u.password, "تم نسخ كلمة السر");
+      } else if (action === "copy-code") {
+        copyText(u.secretCode, "تم نسخ الرمز السري: " + u.secretCode);
+      } else if (action === "detail") {
+        openUserDetail(id);
+      } else if (action === "edit") {
+        document.getElementById("userModalTitle").textContent = "تعديل حساب: " + u.fullName;
+        document.getElementById("editUserId").value = u.id;
+        document.getElementById("ufFullName").value = u.fullName;
+        document.getElementById("ufPhone").value = u.phone;
+        document.getElementById("ufPassword").value = u.password;
+        document.getElementById("ufDailyGoal").value = u.progress?.dailyGoal || 4;
+        document.getElementById("ufRegenCode").checked = false;
+        document.getElementById("ufExtraEdit").classList.remove("hidden");
+        openModal("userFormModal");
+      } else if (action === "notify") {
+        document.getElementById("notifyUserId").value = u.id;
+        document.getElementById("notifyModalTitle").textContent = "إرسال إشعار إلى: " + u.fullName;
+        document.getElementById("nfMessage").value = "";
+        openModal("notifyModal");
+      } else if (action === "magic-link") {
+        const base = (document.getElementById("setSiteBaseUrl").value || STATE.settings.siteBaseUrl || window.location.origin + "/index.html").replace(/#.*$/, "");
+        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ code: u.secretCode, pass: u.password }))));
+        const link = `${base}#tq_login=${payload}`;
+        copyText(link, "تم نسخ رابط الدخول المباشر للعضو");
+      } else if (action === "delete") {
+        askConfirm(`هل أنت متأكد من حذف حساب "${u.fullName}" نهائياً؟`, async () => {
+          try {
+            if (STATE.demoMode) {
+              STATE.users = STATE.users.filter((x) => x.id !== id);
+            } else {
+              await apiFetch(`/api/admin/users/${encodeURIComponent(id)}`, { method: "DELETE" });
+              await loadAllData();
+            }
+            renderAll();
+            showToast("تم حذف الحساب");
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        });
+      }
+    });
+
+    document.getElementById("confirmYesBtn").addEventListener("click", () => {
+      closeModal("confirmModal");
+      if (typeof STATE.pendingConfirm === "function") {
+        const fn = STATE.pendingConfirm;
+        STATE.pendingConfirm = null;
+        fn();
+      }
+    });
+
+    document.getElementById("notifyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("notifyUserId").value;
+      const title = document.getElementById("nfTitle").value.trim();
+      const message = document.getElementById("nfMessage").value.trim();
+      try {
+        if (!STATE.demoMode) {
+          await apiFetch(`/api/admin/users/${encodeURIComponent(id)}/notify`, {
+            method: "POST",
+            body: JSON.stringify({ title, message }),
+          });
+        }
+        closeModal("notifyModal");
+        showToast("تم إرسال الإشعار للعضو بنجاح");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    // Awrad Editing
+    document.getElementById("addWirdBtn").addEventListener("click", () => {
+      STATE.awrad.push({
+        id: "wird_" + Date.now(),
+        title: "ورد يومي جديد",
+        category: "أذكار",
+        target: 1,
+        unit: "مرة",
+        description: "",
+        virtue: "",
+        active: true,
+      });
+      renderAwrad();
+    });
+
+    document.getElementById("awradList").addEventListener("input", (e) => {
+      const el = e.target;
+      if (!el.dataset.wirdField) return;
+      const idx = Number(el.dataset.idx);
+      const field = el.dataset.wirdField;
+      if (!STATE.awrad[idx]) return;
+      STATE.awrad[idx][field] = el.type === "checkbox" ? el.checked : el.type === "number" ? Number(el.value) : el.value;
+    });
+
+    document.getElementById("awradList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-wird]");
+      if (!btn) return;
+      STATE.awrad.splice(Number(btn.dataset.removeWird), 1);
+      renderAwrad();
+    });
+
+    document.getElementById("saveAwradBtn").addEventListener("click", async () => {
+      try {
+        if (!STATE.demoMode) {
+          await apiFetch("/api/admin/awrad", { method: "PUT", body: JSON.stringify({ awrad: STATE.awrad }) });
+        }
+        showToast("تم حفظ الأوراد اليومية في KV بنجاح", "gold");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    // Events Editing
+    document.getElementById("addEventBtn").addEventListener("click", () => {
+      STATE.events.push({
+        id: "evt_" + Date.now(),
+        title: "تحدي إيماني جديد",
+        type: "تحدي جماعي",
+        badge: "وسام الثبات",
+        description: "",
+        targetLabel: "30 يوماً",
+        targetCount: 30,
+        unit: "يوم",
+        dateText: "مستمر",
+        active: true,
+      });
+      renderEvents();
+    });
+
+    document.getElementById("eventsList").addEventListener("input", (e) => {
+      const el = e.target;
+      if (!el.dataset.evField) return;
+      const idx = Number(el.dataset.idx);
+      const field = el.dataset.evField;
+      if (!STATE.events[idx]) return;
+      STATE.events[idx][field] = el.type === "checkbox" ? el.checked : el.type === "number" ? Number(el.value) : el.value;
+      if (field === "targetCount" || field === "unit") {
+        STATE.events[idx].targetLabel = `${STATE.events[idx].targetCount} ${STATE.events[idx].unit}`;
+      }
+    });
+
+    document.getElementById("eventsList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-ev]");
+      if (!btn) return;
+      STATE.events.splice(Number(btn.dataset.removeEv), 1);
+      renderEvents();
+    });
+
+    document.getElementById("saveEventsBtn").addEventListener("click", async () => {
+      try {
+        if (!STATE.demoMode) {
+          await apiFetch("/api/admin/events", { method: "PUT", body: JSON.stringify({ events: STATE.events }) });
+        }
+        showToast("تم حفظ الأحداث والتحديات في KV بنجاح", "gold");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    // Broadcast & Settings
+    document.getElementById("sendBroadcastBtn").addEventListener("click", async () => {
+      const title = document.getElementById("broadcastTitle").value.trim();
+      const message = document.getElementById("broadcastMessage").value.trim();
+      if (!message) { showToast("يرجى كتابة نص الإشعار", "error"); return; }
+      try {
+        if (STATE.demoMode) {
+          STATE.broadcasts.unshift({ id: "brd_" + Date.now(), title: title || "تنبيه من تـقــــوى", message, createdAt: new Date().toISOString() });
+        } else {
+          const res = await apiFetch("/api/admin/broadcast", { method: "POST", body: JSON.stringify({ title, message }) });
+          STATE.broadcasts = res.broadcasts || STATE.broadcasts;
+        }
+        document.getElementById("broadcastTitle").value = "";
+        document.getElementById("broadcastMessage").value = "";
+        renderSettings();
+        showToast("تم إرسال الإشعار الجماعي بنجاح");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const updated = {
+        dailyWisdom: document.getElementById("setDailyWisdom").value.trim(),
+        announcement: document.getElementById("setAnnouncement").value.trim(),
+        defaultDailyPages: Number(document.getElementById("setDefaultPages").value || 4),
+        supportWhatsapp: document.getElementById("setSupportWhatsapp").value.trim(),
+        siteBaseUrl: document.getElementById("setSiteBaseUrl").value.trim(),
+        pointsConfig: {
+          quranPage: Number(document.getElementById("ptsQuranPage").value || 0),
+          prayerJamaah: Number(document.getElementById("ptsPrayerJamaah").value || 0),
+          prayerAlone: Number(document.getElementById("ptsPrayerAlone").value || 0),
+          prayerQada: Number(document.getElementById("ptsPrayerQada").value || 0),
+          wirdComplete: Number(document.getElementById("ptsWirdComplete").value || 0),
+          adhkarSet: Number(document.getElementById("ptsAdhkarSet").value || 0),
+          tasbihPer10: Number(document.getElementById("ptsTasbihPer10").value || 0),
+          streakDay: Number(document.getElementById("ptsStreakDay").value || 0),
+          eventJoin: Number(document.getElementById("ptsEventJoin").value || 0),
+          eventStep: Number(document.getElementById("ptsEventStep").value || 0),
+        },
+      };
+      safeStorageSet("taqua_site_base_url", updated.siteBaseUrl);
+      STATE.settings = { ...STATE.settings, ...updated };
+      try {
+        if (!STATE.demoMode) {
+          await apiFetch("/api/admin/settings", { method: "PUT", body: JSON.stringify({ settings: STATE.settings }) });
+        }
+        showToast("تم حفظ إعدادات المنصة في KV", "gold");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
